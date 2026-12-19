@@ -1,0 +1,26 @@
+:root{--bg:#0e0e11;--card:#17171c;--ink:#f5f5f5;--mut:#9a9aa6;--pink:#ff2e93;--line:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,sans-serif}
+header{display:flex;align-items:center;gap:16px;padding:14px 24px;border-bottom:3px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;flex-wrap:wrap}
+.logo{font-weight:900;font-size:22px;letter-spacing:2px}.logo span{color:var(--pink)}
+nav{display:flex;gap:8px;flex:1}
+button,.btn,select,input{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);padding:8px 14px;border-radius:0}
+button,.btn{cursor:pointer;font-weight:700;text-transform:uppercase;font-size:13px}
+button:hover,.btn:hover{background:var(--pink);border-color:var(--pink)}
+nav button.on{background:var(--pink);border-color:var(--pink);box-shadow:3px 3px 0 #fff}
+.ghost{border-color:var(--mut);color:var(--mut)}
+main{padding:24px;max-width:1300px;margin:auto}
+.bar{display:flex;gap:10px;margin-bottom:20px}.bar input{flex:1}
+h2{text-transform:uppercase;letter-spacing:1px;border-left:6px solid var(--pink);padding-left:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px}
+.card{background:var(--card);border:2px solid var(--line);box-shadow:5px 5px 0 var(--pink);display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;background:#222}
+.card .b{padding:10px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .t{font-weight:700;font-size:14px}.card .m{color:var(--mut);font-size:12px}
+.card button,.card select{padding:5px 8px;font-size:12px;width:100%}
+.prog{display:flex;align-items:center;gap:6px}.prog button{width:34px}.prog span{flex:1;text-align:center}
+.empty{color:var(--mut);grid-column:1/-1;padding:40px;text-align:center;border:2px dashed var(--mut)}
+.day{margin:18px 0 8px;color:var(--pink);font-weight:900;text-transform:uppercase}
+.slot{display:flex;gap:12px;align-items:center;background:var(--card);border-left:5px solid var(--pink);padding:8px 12px;margin-bottom:6px}
+.slot img{width:36px;height:50px;object-fit:cover}.slot .tm{width:60px;font-weight:700}.slot .x{flex:1}
+.chk{display:block;margin-bottom:8px;color:var(--mut)}.chk input{width:auto}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--pink);padding:10px 18px;font-weight:700;display:none;border:2px solid #fff}
