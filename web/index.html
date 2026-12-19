@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anime Vault</title><link rel="stylesheet" href="style.css">
+</head><body>
+<header>
+  <div class="logo">ANIME<span>VAULT</span></div>
+  <nav>
+    <button data-tab="library" class="on">Library</button>
+    <button data-tab="discover">Discover</button>
+    <button data-tab="schedule">Schedule</button>
+  </nav>
+  <button id="export" class="ghost" title="Download your library as JSON">Backup</button>
+  <label class="ghost btn">Restore<input id="import" type="file" accept=".json" hidden></label>
+</header>
+<main>
+  <section id="library">
+    <div class="bar">
+      <input id="lq" placeholder="Filter your library...">
+      <select id="lf"><option value="">All</option><option>Watching</option><option>Planned</option><option>Completed</option><option>Paused</option><option>Dropped</option></select>
+    </div>
+    <div id="lgrid" class="grid"></div>
+  </section>
+  <section id="discover" hidden>
+    <form id="sform" class="bar"><input id="sq" placeholder="Search anime on AniList..."><button>Search</button></form>
+    <h2 id="dtitle">Trending now</h2>
+    <div id="dgrid" class="grid"></div>
+  </section>
+  <section id="schedule" hidden>
+    <h2>Airing this week</h2>
+    <label class="chk"><input type="checkbox" id="mine"> Only titles in my library</label>
+    <div id="sched"></div>
+  </section>
+</main>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body></html>
