@@ -37,6 +37,7 @@ function renderLib(){
     <div class="b"><div class="t" data-open="${e.id}">${esc(e.title)}</div><div class="m">${esc(e.format||'')} ${e.year||''} ${e.rating?'· ★'+e.rating:''}</div>
     <select data-st="${e.id}">${STATUSES.map(s=>`<option${s===e.status?' selected':''}>${s}</option>`).join('')}</select>
     <div class="prog"><button data-dec="${e.id}">-</button><span>Ep ${e.progress}${e.total?' / '+e.total:''}</span><button data-inc="${e.id}">+</button></div>
+    <button data-dl="${e.id}" title="Find download files for the next episode">Download Ep ${e.progress+1}</button>
     <button data-rm="${e.id}">Remove</button></div></div>`).join(''):
     '<div class="empty">Nothing here yet. Head to Discover and add some titles.</div>';
 }
@@ -44,6 +45,12 @@ $('#lq').oninput=$('#lf').onchange=$('#ls').onchange=renderLib;
 $('#lv').onclick=()=>{listView=!listView;localStorage.setItem('animevault.list',listView?'1':'0');renderLib()};
 $('#cont').onclick=e=>{const id=e.target.dataset.inc;if(id)bump(id)};
 function bump(id){const x=lib[id];x.progress++;x.touched=Date.now();if(x.total&&x.progress>=x.total)x.status='Completed';save()}
+function findDownloads(id){
+  const e=lib[id];if(!e)return;
+  const ep=String(e.progress+1).padStart(2,'0');
+  window.open('https://nyaa.si/?f=0&c=1_2&q='+encodeURIComponent(e.title+' '+ep),'_blank','noopener');
+  toast('Opening download search for Ep '+(e.progress+1));
+}
 function openDetail(id){
   const e=lib[id];if(!e)return;const m=$('#modal');m.hidden=false;
   m.innerHTML=`<div class="dlg"><img src="${esc(e.cover)}" alt=""><div><h3>${esc(e.title)}</h3>
@@ -51,7 +58,8 @@ function openDetail(id){
   <p>${esc(e.desc||'No description saved.')}</p>
   <label>My rating (0-10) <input id="drate" type="number" min="0" max="10" value="${e.rating||''}"></label>
   <label>Notes<textarea id="dnote" rows="4">${esc(e.notes||'')}</textarea></label>
-  <div class="bar"><button id="dsave">Save</button><button id="dclose" class="ghost">Close</button></div></div></div>`;
+  <div class="bar"><button id="ddl">Find downloads</button><button id="dsave">Save</button><button id="dclose" class="ghost">Close</button></div></div></div>`;
+  $('#ddl').onclick=()=>findDownloads(id);
   $('#dclose').onclick=()=>m.hidden=true;
   $('#dsave').onclick=()=>{e.rating=Math.min(10,Math.max(0,+$('#drate').value||0))||undefined;e.notes=$('#dnote').value;m.hidden=true;save()};
 }
@@ -59,6 +67,7 @@ $('#modal').onclick=e=>{if(e.target.id==='modal')e.target.hidden=true};
 $('#lgrid').onclick=e=>{
   const d=e.target.dataset;
   if(d.inc)bump(d.inc);
+  if(d.dl)findDownloads(d.dl);
   if(d.open)openDetail(d.open);
   if(d.dec){const x=lib[d.dec];x.progress=Math.max(0,x.progress-1);save()}
   if(d.rm){delete lib[d.rm];save()}
