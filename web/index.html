@@ -15,14 +15,18 @@
 </header>
 <main>
   <section id="library">
+    <div id="cont"></div>
+    <div id="stats" class="stats"></div>
     <div class="bar">
       <input id="lq" placeholder="Filter your library...">
       <select id="lf"><option value="">All</option><option>Watching</option><option>Planned</option><option>Completed</option><option>Paused</option><option>Dropped</option></select>
+      <select id="ls"><option value="added">Recently added</option><option value="title">Title A-Z</option><option value="rating">My rating</option><option value="progress">Progress</option></select>
+      <button type="button" id="lv" title="Toggle grid/list">List</button>
     </div>
     <div id="lgrid" class="grid"></div>
   </section>
   <section id="discover" hidden>
-    <form id="sform" class="bar"><input id="sq" placeholder="Search anime on AniList..."><button>Search</button></form>
+    <form id="sform" class="bar"><input id="sq" placeholder="Search anime on AniList..."><select id="gf"><option value="">Any genre</option><option>Action</option><option>Adventure</option><option>Comedy</option><option>Drama</option><option>Fantasy</option><option>Horror</option><option>Mahou Shoujo</option><option>Mecha</option><option>Music</option><option>Mystery</option><option>Psychological</option><option>Romance</option><option>Sci-Fi</option><option>Slice of Life</option><option>Sports</option><option>Supernatural</option><option>Thriller</option></select><select id="ff"><option value="">Any format</option><option>TV</option><option>MOVIE</option><option>OVA</option><option>ONA</option><option>SPECIAL</option></select><select id="fs"><option value="">Trending</option><option value="POPULARITY_DESC">Popular</option><option value="SCORE_DESC">Top rated</option><option value="START_DATE_DESC">Newest</option></select><button>Search</button></form>
     <h2 id="dtitle">Trending now</h2>
     <div id="dgrid" class="grid"></div>
   </section>
@@ -32,6 +36,7 @@
     <div id="sched"></div>
   </section>
 </main>
+<div id="modal" hidden></div>
 <div id="toast"></div>
 <script src="app.js"></script>
 </body></html>
