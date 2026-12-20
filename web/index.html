@@ -4,15 +4,17 @@
 <title>Anime Vault</title><link rel="stylesheet" href="style.css">
 </head><body>
 <header>
-  <div class="logo">ANIME<span>VAULT</span></div>
-  <nav>
-    <button data-tab="library" class="on">Library</button>
-    <button data-tab="discover">Discover</button>
-    <button data-tab="schedule">Schedule</button>
-  </nav>
+  <div class="logo" title="Anime Vault">ア</div>
+  <input id="gq" class="gsearch" placeholder="Search by English title">
+  <span class="sp"></span>
   <button id="export" class="ghost" title="Download your library as JSON">Backup</button>
   <label class="ghost btn">Restore<input id="import" type="file" accept=".json" hidden></label>
 </header>
+<aside><nav>
+  <button data-tab="library" class="on" title="Library">&#9638;<small>Library</small></button>
+  <button data-tab="discover" title="Discover">&#9906;<small>Discover</small></button>
+  <button data-tab="schedule" title="Schedule">&#9719;<small>Schedule</small></button>
+</nav></aside>
 <main>
   <section id="library">
     <div id="cont"></div>
