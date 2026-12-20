@@ -113,3 +113,5 @@ $('#mine').onchange=renderSched;
 $('#export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(lib)],{type:'application/json'}));a.download='anime-vault-backup.json';a.click()};
 $('#import').onchange=async e=>{try{lib=JSON.parse(await e.target.files[0].text());save();toast('Restored')}catch{toast('Invalid backup file')}};
 renderLib();
+
+$('#gq').oninput=e=>{$('#lq').value=e.target.value;document.querySelector('nav button[data-tab=library]').click();renderLib()};
